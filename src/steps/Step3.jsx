@@ -20,17 +20,7 @@ export default function Step3({ onNext, onPrev }) {
 
       <ReviewCard onEdit={(s) => setStep(s)} />
 
-      <div className="d-flex justify-content-between mt-4">
-        <button onClick={onPrev} className="btn btn-secondary text-white px-4 py-2 rounded">
-          Back
-        </button>
-        <button
-          onClick={onNext}
-          className="btn bg-success text-white px-4 py-2 rounded"
-        >
-          Submit
-        </button>
-      </div>
+    
     </motion.div>
   );
 }

@@ -1,33 +1,22 @@
 import React from "react";
+import { Progress } from "antd";
 import { useRecoilValue } from "recoil";
-import { motion } from "framer-motion";
 import { progressSelector } from "../recoil/selectors";
+import { themeState } from "../recoil/atoms";
 
 export default function ProgressBar() {
   const progress = useRecoilValue(progressSelector);
-
-  function getProgressColor(p) {
-    if (p < 100) return "bg-danger"; // Red until 100%
-    return "bg-success";             // Green at 100%
-  }
-
-  // Ensure at least 25%
-  const adjustedProgress = Math.max(progress, 0);
+  const themeMode = useRecoilValue(themeState);
 
   return (
-    <div className="w-100 px-3 py-2">
-      <div className="progress" style={{ height: "12px" }}>
-        <motion.div
-          className={`progress-bar ${getProgressColor(progress)}`}
-          animate={{ width: `${adjustedProgress}%` }}
-          transition={{ type: "tween" }}
-          role="progressbar"
-          aria-valuenow={progress}
-          aria-valuemin="0"
-          aria-valuemax="100"
-        />
-      </div>
-      <div className="mt-2 small text-end">{progress}%</div>
-    </div>
+    <Progress
+      percent={progress}
+      showInfo={false}
+      strokeColor={
+        themeMode === "dark"
+          ? { from: "#00b96b", to: "#065239ff" } // green gradient in dark mode
+          : { from: "#4b92f4ff", to: "#0e85c1ff" } // blue gradient in light mode
+      }
+    />
   );
 }

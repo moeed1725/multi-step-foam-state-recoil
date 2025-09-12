@@ -3,10 +3,38 @@ import { motion } from "framer-motion";
 import { useRecoilState } from "recoil";
 import { formState } from "../recoil/atoms";
 import MultiSelect from "../components/MultiSelect";
+import { Slider, Button, ConfigProvider } from "antd";
+import { createStyles } from "antd-style";
+
+// ✅ Gradient button styles
+const useStyle = createStyles(({ prefixCls, css }) => ({
+  linearGradientButton: css`
+    &.${prefixCls}-btn-primary:not([disabled]):not(.${prefixCls}-btn-dangerous) {
+      > span {
+        position: relative;
+      }
+
+      &::before {
+        content: "";
+        background: linear-gradient(135deg, #6253e1, #04befe);
+        position: absolute;
+        inset: -1px;
+        opacity: 1;
+        transition: all 0.3s;
+        border-radius: inherit;
+      }
+
+      &:hover::before {
+        opacity: 0;
+      }
+    }
+  `,
+}));
 
 export default function Step2({ onNext, onPrev }) {
   const [form, setForm] = useRecoilState(formState);
   const [errors, setErrors] = useState({});
+  const { styles } = useStyle(); // ✅ now styles available
 
   function validate() {
     const e = {};
@@ -25,25 +53,22 @@ export default function Step2({ onNext, onPrev }) {
       className="p-3"
     >
       <h2 className="h6 mb-4">Preferences</h2>
-      <div className="d-grid gap-3">
-        
-       
 
+      <div className="d-grid gap-3">
         {/* Budget */}
         <label className="d-flex flex-column">
           <span className="small">Budget ({form.prefs.budget})</span>
-          <input
-            type="range"
+          <Slider
             min={0}
             max={5000}
             value={form.prefs.budget}
-            className="form-range"
-            onChange={(e) =>
+            onChange={(value) =>
               setForm((s) => ({
                 ...s,
-                prefs: { ...s.prefs, budget: Number(e.target.value) },
+                prefs: { ...s.prefs, budget: value },
               }))
             }
+            tooltip={{ open: true }}
           />
         </label>
 
@@ -67,8 +92,6 @@ export default function Step2({ onNext, onPrev }) {
         {/* Notifications */}
         <div>
           <span className="small d-block mb-2">Notifications</span>
-          
-
           {Object.keys(form.prefs.notifications).map((k) => (
             <label key={k} className="d-flex align-items-center gap-2 mt-2">
               <input
@@ -94,19 +117,10 @@ export default function Step2({ onNext, onPrev }) {
       </div>
 
       {/* Navigation */}
-      <div className="d-flex justify-content-between mt-4">
-        <button onClick={onPrev} className="text-white btn bg-secondary px-4 py-2">
-          Back
-        </button>
-        <button
-          onClick={() => {
-            if (validate()) onNext();
-          }}
-          className="btn bg-success px-4 py-2"
-        >
-          Next
-        </button>
-      </div>
+     
+           
+        
+   
     </motion.div>
   );
 }

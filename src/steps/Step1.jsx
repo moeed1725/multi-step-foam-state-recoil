@@ -1,26 +1,33 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useImperativeHandle, forwardRef } from "react";
 import { motion } from "framer-motion";
 import { useRecoilState } from "recoil";
 import { formState } from "../recoil/atoms";
+import { Input } from "antd";
 
-export default function Step1({ onNext }) {
+// forwardRef so parent can access validate()
+const Step1 = forwardRef((props, ref) => {
   const [form, setForm] = useRecoilState(formState);
   const [errors, setErrors] = useState({});
-
-  useEffect(() => {
-    setErrors({});
-  }, [form.personal]);
 
   function validate() {
     const p = form.personal;
     const e = {};
+
     if (!p.name.trim()) e.name = "Name required";
     if (!p.email.match(/^[^@\s]+@[^@\s]+\.[^@\s]+$/))
       e.email = "Valid email required";
     if (!p.age || Number(p.age) <= 0) e.age = "Valid age required";
+    if (!p.phone || !/^\d{10,}$/.test(p.phone))
+      e.phone = "Valid phone required";
+
     setErrors(e);
     return Object.keys(e).length === 0;
   }
+
+  // expose validate() to parent
+  useImperativeHandle(ref, () => ({
+    validate,
+  }));
 
   return (
     <motion.div
@@ -28,80 +35,91 @@ export default function Step1({ onNext }) {
       initial={{ x: 100, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       exit={{ x: -100, opacity: 0 }}
-      className="p-4"
+      className="p-3"
     >
-      <h2 className="h4 mb-4 fw-medium">Personal Info</h2>
+      <h2 className="h6 mb-4">Personal Information</h2>
 
-      <div className="d-flex flex-column gap-3">
+      {/* Bootstrap grid: 2 inputs per row */}
+      <div className="row g-3">
         {/* Name */}
-        <div className="d-flex flex-column">
-          <label className="form-label small">Name</label>
-          <input
-            type="text"
-            value={form.personal.name}
-            onChange={(e) =>
-              setForm((s) => ({
-                ...s,
-                personal: { ...s.personal, name: e.target.value },
-              }))
-            }
-            className="form-control "
-          />
-          {errors.name && (
-            <div className="text-danger small">{errors.name}</div>
-          )}
+        <div className="col-md-6">
+          <label className="w-100">
+            <span className="small">Name</span>
+            <Input
+              value={form.personal.name}
+              onChange={(e) =>
+                setForm((s) => ({
+                  ...s,
+                  personal: { ...s.personal, name: e.target.value },
+                }))
+              }
+            />
+            {errors.name && (
+              <span className="text-danger small">{errors.name}</span>
+            )}
+          </label>
         </div>
 
         {/* Email */}
-        <div className="d-flex flex-column">
-          <label className="form-label small">Email</label>
-          <input
-            type="email"
-            value={form.personal.email}
-            onChange={(e) =>
-              setForm((s) => ({
-                ...s,
-                personal: { ...s.personal, email: e.target.value },
-              }))
-            }
-            className="form-control"
-          />
-          {errors.email && (
-            <div className="text-danger small">{errors.email}</div>
-          )}
+        <div className="col-md-6">
+          <label className="w-100">
+            <span className="small">Email</span>
+            <Input
+              value={form.personal.email}
+              onChange={(e) =>
+                setForm((s) => ({
+                  ...s,
+                  personal: { ...s.personal, email: e.target.value },
+                }))
+              }
+            />
+            {errors.email && (
+              <span className="text-danger small">{errors.email}</span>
+            )}
+          </label>
         </div>
 
         {/* Age */}
-        <div className="d-flex flex-column">
-          <label className="form-label small">Age</label>
-          <input
-            type="number"
-            value={form.personal.age}
-            onChange={(e) =>
-              setForm((s) => ({
-                ...s,
-                personal: { ...s.personal, age: e.target.value },
-              }))
-            }
-            className="form-control"
-          />
-          {errors.age && (
-            <div className="text-danger small">{errors.age}</div>
-          )}
+        <div className="col-md-6">
+          <label className="w-100">
+            <span className="small">Age</span>
+            <Input
+              type="number"
+              value={form.personal.age}
+              onChange={(e) =>
+                setForm((s) => ({
+                  ...s,
+                  personal: { ...s.personal, age: e.target.value },
+                }))
+              }
+            />
+            {errors.age && (
+              <span className="text-danger small">{errors.age}</span>
+            )}
+          </label>
         </div>
 
-        {/* Button */}
-        <div className="d-flex justify-content-end mt-4">
-          <button
-            onClick={() => {
-              if (validate()) onNext();
-            }}
-            className="btn bg-success text-white px-4 py-2"
-          >
-            Next
-          </button>
+        {/* Phone */}
+        <div className="col-md-6">
+          <label className="w-100">
+            <span className="small">Phone</span>
+            <Input
+              value={form.personal.phone}
+              onChange={(e) =>
+                setForm((s) => ({
+                  ...s,
+                  personal: { ...s.personal, phone: e.target.value },
+                }))
+              }
+            />
+            {errors.phone && (
+              <span className="text-danger small">{errors.phone}</span>
+            )}
+          </label>
         </div>
       </div>
     </motion.div>
   );
-}
+});
+
+export default Step1;
