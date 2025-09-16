@@ -1,0 +1,239 @@
+{
+  "User": [
+    {
+      "id": "ed69",
+      "personal": {
+        "name": "Abdul Moeed",
+        "email": "moeed1231@gmail.com",
+        "age": "21",
+        "phone": "03201406301"
+      },
+      "prefs": {
+        "themePref": "light",
+        "budget": 1000,
+        "interests": [
+          "Coding"
+        ],
+        "notifications": {
+          "email": false,
+          "sms": true,
+          "push": false
+        }
+      },
+      "ageCategory": "Adult",
+      "budgetCategory": "Low"
+    },
+    {
+      "id": "ec50",
+      "personal": {
+        "name": "Abdul Moeed",
+        "email": "moeed1725@gmail.com",
+        "age": "22",
+        "phone": "03201406301"
+      },
+      "prefs": {
+        "themePref": "light",
+        "budget": 1502,
+        "interests": [
+          "Travel",
+          "Coding",
+          "Sports"
+        ],
+        "notifications": {
+          "email": true,
+          "sms": true,
+          "push": true
+        }
+      },
+      "ageCategory": "Adult",
+      "budgetCategory": "Medium"
+    },
+    {
+      "id": "0b74",
+      "personal": {
+        "name": "Abdul Moeed",
+        "email": "moeed1725@gmail.com",
+        "age": "21",
+        "phone": "03244110678"
+      },
+      "prefs": {
+        "themePref": "light",
+        "budget": 1000,
+        "interests": [
+          "Music",
+          "Coding",
+          "Travel"
+        ],
+        "notifications": {
+          "email": false,
+          "sms": true,
+          "push": true
+        }
+      },
+      "ageCategory": "Adult",
+      "budgetCategory": "Low"
+    },
+    {
+      "id": "6402",
+      "personal": {
+        "name": "Abdul Moeed",
+        "email": "r@gmail.com",
+        "age": "22",
+        "phone": "03244110678"
+      },
+      "prefs": {
+        "themePref": "light",
+        "budget": 742,
+        "interests": [],
+        "notifications": {
+          "email": false,
+          "sms": false,
+          "push": false
+        }
+      },
+      "ageCategory": "Adult",
+      "budgetCategory": "Low"
+    },
+    {
+      "id": "7648",
+      "personal": {
+        "name": "Abdul Moeed",
+        "email": "moeed1231@gmail.com",
+        "age": "22",
+        "phone": "03201406301"
+      },
+      "prefs": {
+        "themePref": "light",
+        "budget": 1433,
+        "interests": [
+          "Sports",
+          "Coding",
+          "Travel"
+        ],
+        "notifications": {
+          "email": true,
+          "sms": true,
+          "push": true
+        }
+      },
+      "ageCategory": "Adult",
+      "budgetCategory": "Low"
+    },
+    {
+      "id": "2504",
+      "personal": {
+        "name": "Abdul Moeed",
+        "email": "moeed1725@gmail.com",
+        "age": "22",
+        "phone": "03201406301"
+      },
+      "prefs": {
+        "themePref": "light",
+        "budget": 908,
+        "interests": [],
+        "notifications": {
+          "email": false,
+          "sms": false,
+          "push": true
+        }
+      },
+      "ageCategory": "Adult",
+      "budgetCategory": "Low"
+    },
+    {
+      "id": "3eec",
+      "personal": {
+        "name": "Abdul Moeed",
+        "email": "moeed1231@gmail.com",
+        "age": "22",
+        "phone": "03201406301"
+      },
+      "prefs": {
+        "themePref": "light",
+        "budget": 1926,
+        "interests": [
+          "Music",
+          "Coding"
+        ],
+        "notifications": {
+          "email": true,
+          "sms": true,
+          "push": false
+        }
+      },
+      "ageCategory": "Adult",
+      "budgetCategory": "Medium"
+    },
+    {
+      "id": "2e05",
+      "personal": {
+        "name": "moeed",
+        "email": "moeed1231@gmail.com",
+        "age": "22",
+        "phone": "03201406301"
+      },
+      "prefs": {
+        "themePref": "light",
+        "budget": 2493,
+        "interests": [
+          "Music"
+        ],
+        "notifications": {
+          "email": true,
+          "sms": false,
+          "push": false
+        }
+      },
+      "ageCategory": "Adult",
+      "budgetCategory": "Medium"
+    },
+    {
+      "id": "1294",
+      "personal": {
+        "name": "Abdul Moeed",
+        "email": "moeed1231@gmail.com",
+        "age": "21",
+        "phone": "03201406301"
+      },
+      "prefs": {
+        "themePref": "light",
+        "budget": 888,
+        "interests": [
+          "Music",
+          "Travel"
+        ],
+        "notifications": {
+          "email": true,
+          "sms": true,
+          "push": false
+        }
+      },
+      "ageCategory": "Adult",
+      "budgetCategory": "Low"
+    },
+    {
+      "id": "691d",
+      "personal": {
+        "name": "Abdul Moeed",
+        "email": "moeed12@gmail.com",
+        "age": "88",
+        "phone": "03201406301"
+      },
+      "prefs": {
+        "themePref": "light",
+        "budget": 2016,
+        "interests": [
+          "Travel",
+          "Music"
+        ],
+        "notifications": {
+          "email": true,
+          "sms": true,
+          "push": true
+        }
+      },
+      "ageCategory": "Adult",
+      "budgetCategory": "Medium"
+    }
+  ]
+}
